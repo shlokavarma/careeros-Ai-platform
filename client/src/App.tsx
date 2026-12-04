@@ -1,41 +1,80 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
+import { lazy, Suspense, type ReactNode } from "react";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { AppShell } from "./components/app-shell";
 import { ThemeProvider } from "./contexts/ThemeContext";
-import Home from "./pages/Home";
 
-// NOTE: About pages
-// - When the app has many pages, lazy-load them instead of importing each one above:
-//   `const Foo = lazy(() => import("./pages/Foo"))`, and wrap `<Switch>` in `<Suspense>`
-// - A page imported above is fetched on every load, and Preview requests each source file
-//   separately, so the number of requests grows with the number of pages
+const Landing = lazy(() => import("./pages/Landing"));
+const Onboarding = lazy(() => import("./pages/Onboarding"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const Discover = lazy(() => import("./pages/Discover"));
+const Explore = lazy(() => import("./pages/Explore"));
+const Gap = lazy(() => import("./pages/Gap"));
+const Roadmap = lazy(() => import("./pages/Roadmap"));
+const Learn = lazy(() => import("./pages/Learn"));
+const Projects = lazy(() => import("./pages/Projects"));
+const Passport = lazy(() => import("./pages/Passport"));
+const Interview = lazy(() => import("./pages/Interview"));
+const Identity = lazy(() => import("./pages/Identity"));
+const Opportunities = lazy(() => import("./pages/Opportunities"));
+const Jobs = lazy(() => import("./pages/Jobs"));
+const Agent = lazy(() => import("./pages/Agent"));
+const Goals = lazy(() => import("./pages/Goals"));
+const Twin = lazy(() => import("./pages/Twin"));
+const Profile = lazy(() => import("./pages/Profile"));
 
-function Router() {
-  // make sure to consider if you need authentication for certain routes
+function Page({ children }: { children: ReactNode }) {
+  return <AppShell>{children}</AppShell>;
+}
+
+function Loading() {
   return (
-    <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
+    <div className="grid min-h-screen place-items-center bg-paper paper-grid">
+      <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+        <span className="h-2 w-2 animate-pulse bg-violet" /> Loading CareerOS
+      </div>
+    </div>
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
+function Router() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <Switch>
+        <Route path="/" component={Landing} />
+        <Route path="/onboarding" component={Onboarding} />
+
+        <Route path="/app">{() => <Page><Dashboard /></Page>}</Route>
+        <Route path="/app/discover">{() => <Page><Discover /></Page>}</Route>
+        <Route path="/app/explore">{() => <Page><Explore /></Page>}</Route>
+        <Route path="/app/gap">{() => <Page><Gap /></Page>}</Route>
+        <Route path="/app/roadmap">{() => <Page><Roadmap /></Page>}</Route>
+        <Route path="/app/learn">{() => <Page><Learn /></Page>}</Route>
+        <Route path="/app/projects">{() => <Page><Projects /></Page>}</Route>
+        <Route path="/app/passport">{() => <Page><Passport /></Page>}</Route>
+        <Route path="/app/interview">{() => <Page><Interview /></Page>}</Route>
+        <Route path="/app/identity">{() => <Page><Identity /></Page>}</Route>
+        <Route path="/app/opportunities">{() => <Page><Opportunities /></Page>}</Route>
+        <Route path="/app/jobs">{() => <Page><Jobs /></Page>}</Route>
+        <Route path="/app/agent">{() => <Page><Agent /></Page>}</Route>
+        <Route path="/app/goals">{() => <Page><Goals /></Page>}</Route>
+        <Route path="/app/twin">{() => <Page><Twin /></Page>}</Route>
+        <Route path="/app/profile">{() => <Page><Profile /></Page>}</Route>
+
+        <Route path="/404" component={NotFound} />
+        <Route component={NotFound} />
+      </Switch>
+    </Suspense>
+  );
+}
 
 function App() {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        // switchable
-      >
+      <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
           <Router />

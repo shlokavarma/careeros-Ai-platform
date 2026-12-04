@@ -1,0 +1,22 @@
+{
+  "routes": [
+    "/",
+    "/onboarding",
+    "/app",
+    "/app/discover",
+    "/app/explore",
+    "/app/gap",
+    "/app/roadmap",
+    "/app/learn",
+    "/app/projects",
+    "/app/passport",
+    "/app/interview",
+    "/app/identity",
+    "/app/opportunities",
+    "/app/jobs",
+    "/app/agent",
+    "/app/goals",
+    "/app/twin",
+    "/app/profile"
+  ]
+}
